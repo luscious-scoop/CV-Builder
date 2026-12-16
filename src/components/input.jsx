@@ -1,8 +1,8 @@
-function Input({ title, identifier }) {
+function Input({ title, identifier, type, placeholder }) {
 	return (
 		<div className="input-container">
 			<label htmlFor={identifier}>{title}</label>
-			<input type="text" id={identifier} />
+			<input type={type} id={identifier} placeholder={placeholder} />
 		</div>
 	);
 }
