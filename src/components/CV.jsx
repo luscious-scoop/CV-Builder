@@ -1,5 +1,6 @@
 import Form from './Form.jsx';
 import { useState } from 'react';
+import Input from './input.jsx';
 
 function CV() {
 	const [fullName, setFullName] = useState('');
@@ -17,45 +18,110 @@ function CV() {
 
 	return (
 		<>
-			<Form
-				fullName={fullName}
-				setFullName={(e) => setFullName(e.target.value)}
-				number={number}
-				setNumber={(e) => setNumber(e.target.value)}
-				email={email}
-				setEmail={(e) => setEmail(e.target.value)}
-				address={address}
-				setAddress={(e) => setAddress(e.target.value)}
-				school={school}
-				setSchool={(e) => setSchool(e.target.value)}
-				degree={degree}
-				setDegree={(e) => setDegree(e.target.value)}
-				educationStartDate={educationStartDate}
-				setEducationStartDate={(e) => setEducationStartDate(e.target.value)}
-				educationEndDate={educationEndDate}
-				setEducationEndDate={(e) => setEducationEndDate(e.target.value)}
-				company={company}
-				setCompany={(e) => setCompany(e.target.value)}
-				positionTitle={positionTitle}
-				setPositionTitle={(e) => setPositionTitle(e.target.value)}
-				jobStartDate={jobStartDate}
-				setJobStartDate={(e) => setJobStartDate(e.target.value)}
-				jobEndDate={jobEndDate}
-				setJobEndDate={(e) => setJobEndDate(e.target.value)}
-			></Form>
+			<Form title={'Personal details'}>
+				<Input
+					title={'Full Name'}
+					identifier={'name'}
+					type={'text'}
+					placeholder={'John Doe'}
+					onchange={(e) => setFullName(e.target.value)}
+					value={fullName}
+				/>
+				<Input
+					title={'Email'}
+					identifier={'email'}
+					type={'email'}
+					placeholder={'johndoe@gmail.com'}
+					onchange={(e) => setEmail(e.target.value)}
+					value={email}
+				/>
+				<Input
+					title={'Phone Number'}
+					identifier={'number'}
+					type={'text'}
+					placeholder={'111-55-777'}
+					onchange={(e) => setNumber(e.target.value)}
+					value={number}
+				/>
+				<Input
+					title={'Address'}
+					identifier={'address'}
+					type={'text'}
+					placeholder={'London, UK'}
+					onchange={(e) => setAddress(e.target.value)}
+					value={address}
+				/>
+			</Form>
 
-			<h1>{fullName}</h1>
-			<h1>{email}</h1>
-			<h1>{address}</h1>
-			<h1>{number}</h1>
-			<h1>{school}</h1>
-			<h1>{degree}</h1>
-			<h1>{educationStartDate}</h1>
-			<h1>{educationEndDate}</h1>
-			<h1>{company}</h1>
-			<h1>{jobStartDate}</h1>
-			<h1>{jobEndDate}</h1>
-			<h1>{positionTitle}</h1>
+			<Form title={'Education'}>
+				<Input
+					title={'Institute'}
+					identifier={'institute'}
+					type={'text'}
+					placeholder={'Enter school/university'}
+					onchange={(e) => setSchool(e.target.value)}
+					value={school}
+				/>
+				<Input
+					title={'Degree'}
+					identifier={'degree'}
+					type={'text'}
+					placeholder={'Enter degree/field of study'}
+					onchange={(e) => setDegree(e.target.value)}
+					value={degree}
+				/>
+				<Input
+					title={'Start Date'}
+					identifier={'educationStartDate'}
+					type={'text'}
+					placeholder={'Enter Start Date'}
+					onchange={(e) => setEducationStartDate(e.target.value)}
+					value={educationStartDate}
+				/>
+				<Input
+					title={'End Date'}
+					identifier={'educationEndDate'}
+					type={'text'}
+					placeholder={'Enter End Date'}
+					onchange={(e) => setEducationEndDate(e.target.value)}
+					value={educationEndDate}
+				/>
+			</Form>
+
+			<Form title={'Experience'}>
+				<Input
+					title={'Company Name'}
+					identifier={'company'}
+					type={'text'}
+					placeholder={'Enter Company Name'}
+					onchange={(e) => setCompany(e.target.value)}
+					value={company}
+				/>
+				<Input
+					title={'Position Title'}
+					identifier={'positionTitle'}
+					type={'email'}
+					placeholder={'Enter position  title'}
+					onchange={(e) => setPositionTitle(e.target.value)}
+					value={positionTitle}
+				/>
+				<Input
+					title={' Start Date'}
+					identifier={'jobStartDate'}
+					type={'text'}
+					placeholder={'Enter start date'}
+					onchange={(e) => setJobStartDate(e.target.value)}
+					value={jobStartDate}
+				/>
+				<Input
+					title={'End Date'}
+					identifier={'jobEndDate'}
+					type={'text'}
+					placeholder={'Enter end date'}
+					onchange={(e) => setJobEndDate(e.target.value)}
+					value={jobEndDate}
+				/>
+			</Form>
 		</>
 	);
 }
