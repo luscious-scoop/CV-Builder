@@ -2,7 +2,7 @@ import Form from './Form.jsx';
 import { useState } from 'react';
 import Input from './input.jsx';
 
-function CV() {
+function CVEditor() {
 	const [fullName, setFullName] = useState('');
 	const [number, setNumber] = useState('');
 	const [email, setEmail] = useState('');
@@ -126,4 +126,4 @@ function CV() {
 	);
 }
 
-export default CV;
+export default CVEditor;
