@@ -1,21 +1,33 @@
 import Form from './Form.jsx';
-import { useState } from 'react';
+// import { useState } from 'react';
 import Input from './input.jsx';
 
-function CVEditor() {
-	const [fullName, setFullName] = useState('');
-	const [number, setNumber] = useState('');
-	const [email, setEmail] = useState('');
-	const [address, setAddress] = useState('');
-	const [school, setSchool] = useState('');
-	const [degree, setDegree] = useState('');
-	const [educationStartDate, setEducationStartDate] = useState('');
-	const [educationEndDate, setEducationEndDate] = useState('');
-	const [company, setCompany] = useState('');
-	const [positionTitle, setPositionTitle] = useState('');
-	const [jobStartDate, setJobStartDate] = useState('');
-	const [jobEndDate, setJobEndDate] = useState('');
-
+function CVEditor({
+	fullName,
+	setFullName,
+	number,
+	setNumber,
+	email,
+	setEmail,
+	address,
+	setAddress,
+	school,
+	setSchool,
+	degree,
+	setDegree,
+	educationStartDate,
+	setEducationStartDate,
+	educationEndDate,
+	setEducationEndDate,
+	company,
+	setCompany,
+	positionTitle,
+	setPositionTitle,
+	jobStartDate,
+	setJobStartDate,
+	jobEndDate,
+	setJobEndDate,
+}) {
 	return (
 		<>
 			<Form title={'Personal details'}>
