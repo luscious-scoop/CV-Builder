@@ -8,6 +8,7 @@ function Input({ title, identifier, type, placeholder, onchange, value }) {
 				placeholder={placeholder}
 				onChange={onchange}
 				value={value}
+				name={identifier}
 			/>
 		</div>
 	);
