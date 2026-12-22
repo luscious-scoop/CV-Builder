@@ -2,32 +2,7 @@ import Form from './Form.jsx';
 // import { useState } from 'react';
 import Input from './input.jsx';
 
-function CVEditor({
-	fullName,
-	setFullName,
-	number,
-	setNumber,
-	email,
-	setEmail,
-	address,
-	setAddress,
-	school,
-	setSchool,
-	degree,
-	setDegree,
-	educationStartDate,
-	setEducationStartDate,
-	educationEndDate,
-	setEducationEndDate,
-	company,
-	setCompany,
-	positionTitle,
-	setPositionTitle,
-	jobStartDate,
-	setJobStartDate,
-	jobEndDate,
-	setJobEndDate,
-}) {
+function CVEditor(props) {
 	return (
 		<>
 			<Form title={'Personal details'}>
@@ -36,32 +11,32 @@ function CVEditor({
 					identifier={'name'}
 					type={'text'}
 					placeholder={'John Doe'}
-					onchange={(e) => setFullName(e.target.value)}
-					value={fullName}
+					onchange={(e) => props.setFullName(e.target.value)}
+					value={props.fullName}
 				/>
 				<Input
 					title={'Email'}
 					identifier={'email'}
 					type={'email'}
 					placeholder={'johndoe@gmail.com'}
-					onchange={(e) => setEmail(e.target.value)}
-					value={email}
+					onchange={(e) => props.setEmail(e.target.value)}
+					value={props.email}
 				/>
 				<Input
 					title={'Phone Number'}
 					identifier={'number'}
 					type={'text'}
 					placeholder={'111-55-777'}
-					onchange={(e) => setNumber(e.target.value)}
-					value={number}
+					onchange={(e) => props.setNumber(e.target.value)}
+					value={props.number}
 				/>
 				<Input
 					title={'Address'}
 					identifier={'address'}
 					type={'text'}
 					placeholder={'London, UK'}
-					onchange={(e) => setAddress(e.target.value)}
-					value={address}
+					onchange={(e) => props.setAddress(e.target.value)}
+					value={props.address}
 				/>
 			</Form>
 
@@ -71,32 +46,32 @@ function CVEditor({
 					identifier={'institute'}
 					type={'text'}
 					placeholder={'Enter school/university'}
-					onchange={(e) => setSchool(e.target.value)}
-					value={school}
+					onchange={(e) => props.setSchool(e.target.value)}
+					value={props.school}
 				/>
 				<Input
 					title={'Degree'}
 					identifier={'degree'}
 					type={'text'}
 					placeholder={'Enter degree/field of study'}
-					onchange={(e) => setDegree(e.target.value)}
-					value={degree}
+					onchange={(e) => props.setDegree(e.target.value)}
+					value={props.degree}
 				/>
 				<Input
 					title={'Start Date'}
 					identifier={'educationStartDate'}
 					type={'text'}
 					placeholder={'Enter Start Date'}
-					onchange={(e) => setEducationStartDate(e.target.value)}
-					value={educationStartDate}
+					onchange={(e) => props.setEducationStartDate(e.target.value)}
+					value={props.educationStartDate}
 				/>
 				<Input
 					title={'End Date'}
 					identifier={'educationEndDate'}
 					type={'text'}
 					placeholder={'Enter End Date'}
-					onchange={(e) => setEducationEndDate(e.target.value)}
-					value={educationEndDate}
+					onchange={(e) => props.setEducationEndDate(e.target.value)}
+					value={props.educationEndDate}
 				/>
 			</Form>
 
@@ -106,32 +81,32 @@ function CVEditor({
 					identifier={'company'}
 					type={'text'}
 					placeholder={'Enter Company Name'}
-					onchange={(e) => setCompany(e.target.value)}
-					value={company}
+					onchange={(e) => props.setCompany(e.target.value)}
+					value={props.company}
 				/>
 				<Input
 					title={'Position Title'}
 					identifier={'positionTitle'}
 					type={'email'}
 					placeholder={'Enter position  title'}
-					onchange={(e) => setPositionTitle(e.target.value)}
-					value={positionTitle}
+					onchange={(e) => props.setPositionTitle(e.target.value)}
+					value={props.positionTitle}
 				/>
 				<Input
 					title={' Start Date'}
 					identifier={'jobStartDate'}
 					type={'text'}
 					placeholder={'Enter start date'}
-					onchange={(e) => setJobStartDate(e.target.value)}
-					value={jobStartDate}
+					onchange={(e) => props.setJobStartDate(e.target.value)}
+					value={props.jobStartDate}
 				/>
 				<Input
 					title={'End Date'}
 					identifier={'jobEndDate'}
 					type={'text'}
 					placeholder={'Enter end date'}
-					onchange={(e) => setJobEndDate(e.target.value)}
-					value={jobEndDate}
+					onchange={(e) => props.setJobEndDate(e.target.value)}
+					value={props.jobEndDate}
 				/>
 			</Form>
 		</>
