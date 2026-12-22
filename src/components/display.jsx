@@ -1,4 +1,4 @@
-import { PersonalDetails } from './CV_Sections';
+import { PersonalDetails } from './CV_Sections.jsx';
 
 export function Display(props) {
 	return (
