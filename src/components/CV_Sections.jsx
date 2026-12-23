@@ -41,7 +41,7 @@ export function WorkExperience({
 				</div>
 
 				<div className="role-duration">
-					<h3>{startDate}</h3>
+					<h3>{startDate} - </h3>
 					<h3>{endDate}</h3>
 				</div>
 			</div>
@@ -56,7 +56,7 @@ export function Education({ school, degree, startDate, endDate }) {
 			<h2>Education</h2>
 			<div>
 				<div className="education-duration">
-					<h3>{startDate}</h3>
+					<h3>{startDate} - </h3>
 					<h3>{endDate}</h3>
 				</div>
 				<div className="school-degree">
