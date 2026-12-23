@@ -37,7 +37,7 @@ function App() {
 	}
 
 	return (
-		<>
+		<main>
 			<CVEditor
 				fullName={fullName}
 				setFullName={setFullName}
@@ -80,7 +80,7 @@ function App() {
 				jobStartDate={data.jobStartDate}
 				jobEndDate={data.jobEndDate}
 			/>
-		</>
+		</main>
 	);
 }
 
