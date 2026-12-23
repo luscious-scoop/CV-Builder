@@ -17,6 +17,25 @@ function App() {
 	const [jobStartDate, setJobStartDate] = useState('');
 	const [jobEndDate, setJobEndDate] = useState('');
 
+	const [data, setData] = useState({});
+
+	function SaveData() {
+		setData({
+			fullName,
+			number,
+			email,
+			address,
+			school,
+			degree,
+			educationStartDate,
+			educationEndDate,
+			company,
+			positionTitle,
+			jobStartDate,
+			jobEndDate,
+		});
+	}
+
 	return (
 		<>
 			<CVEditor
@@ -44,14 +63,15 @@ function App() {
 				setJobStartDate={setJobStartDate}
 				jobEndDate={jobEndDate}
 				setJobEndDate={setJobEndDate}
+				saveData={SaveData}
 			/>
 
 			<Display
-				fullName={fullName}
-				email={email}
-				number={number}
-				positionTitle={positionTitle}
-				address={address}
+				fullName={data.fullName ?? ''}
+				email={data.email ?? ''}
+				number={data.number ?? ''}
+				positionTitle={data.positionTitle ?? ''}
+				address={data.address ?? ''}
 			/>
 		</>
 	);

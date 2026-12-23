@@ -5,7 +5,7 @@ import Input from './input.jsx';
 function CVEditor(props) {
 	return (
 		<>
-			<Form title={'Personal details'}>
+			<Form title={'Personal details'} saveData={props.saveData}>
 				<Input
 					title={'Full Name'}
 					identifier={'name'}
@@ -40,7 +40,7 @@ function CVEditor(props) {
 				/>
 			</Form>
 
-			<Form title={'Education'}>
+			<Form title={'Education'} saveData={props.saveData}>
 				<Input
 					title={'Institute'}
 					identifier={'institute'}
@@ -75,7 +75,7 @@ function CVEditor(props) {
 				/>
 			</Form>
 
-			<Form title={'Experience'}>
+			<Form title={'Experience'} saveData={props.saveData}>
 				<Input
 					title={'Company Name'}
 					identifier={'company'}
