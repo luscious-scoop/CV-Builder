@@ -4,7 +4,7 @@ import Input from './input.jsx';
 
 function CVEditor(props) {
 	return (
-		<>
+		<div className="cv-editor">
 			<Form title={'Personal details'} saveData={props.saveData}>
 				<Input
 					title={'Full Name'}
@@ -109,7 +109,7 @@ function CVEditor(props) {
 					value={props.jobEndDate}
 				/>
 			</Form>
-		</>
+		</div>
 	);
 }
 
