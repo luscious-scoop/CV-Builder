@@ -3,7 +3,6 @@ export function PersonalDetails(props) {
 		<div className="personal-details">
 			<section className="name-role-information">
 				<h1>{props.fullName}</h1>
-				<h3>{props.positionTitle}</h3>
 			</section>
 
 			<section className="contact-information">

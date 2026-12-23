@@ -67,11 +67,18 @@ function App() {
 			/>
 
 			<Display
-				fullName={data.fullName ?? ''}
-				email={data.email ?? ''}
-				number={data.number ?? ''}
-				positionTitle={data.positionTitle ?? ''}
-				address={data.address ?? ''}
+				fullName={data.fullName}
+				email={data.email}
+				number={data.number}
+				positionTitle={data.positionTitle}
+				address={data.address}
+				school={data.school}
+				degree={data.degree}
+				educationStartDate={data.educationStartDate}
+				educationEndDate={data.educationEndDate}
+				company={data.company}
+				jobStartDate={data.jobStartDate}
+				jobEndDate={data.jobEndDate}
 			/>
 		</>
 	);
