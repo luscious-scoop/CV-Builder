@@ -8,6 +8,7 @@ function App() {
 	const [number, setNumber] = useState('');
 	const [email, setEmail] = useState('');
 	const [address, setAddress] = useState('');
+	const [summary, setSummary] = useState('');
 	const [school, setSchool] = useState('');
 	const [degree, setDegree] = useState('');
 	const [educationStartDate, setEducationStartDate] = useState('');
@@ -25,6 +26,7 @@ function App() {
 			number,
 			email,
 			address,
+			summary,
 			school,
 			degree,
 			educationStartDate,
@@ -47,6 +49,8 @@ function App() {
 				setEmail={setEmail}
 				address={address}
 				setAddress={setAddress}
+				summary={summary}
+				setSummary={setSummary}
 				school={school}
 				setSchool={setSchool}
 				degree={degree}
@@ -72,6 +76,7 @@ function App() {
 				number={data.number}
 				positionTitle={data.positionTitle}
 				address={data.address}
+				summary={data.summary}
 				school={data.school}
 				degree={data.degree}
 				educationStartDate={data.educationStartDate}

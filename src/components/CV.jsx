@@ -38,6 +38,13 @@ function CVEditor(props) {
 					onchange={(e) => props.setAddress(e.target.value)}
 					value={props.address}
 				/>
+				<Input
+					title={'Summary'}
+					identifier={'summary'}
+					type={'text'}
+					onchange={(e) => props.setSummary(e.target.value)}
+					value={props.summary}
+				/>
 			</Form>
 
 			<Form title={'Education'} saveData={props.saveData}>
