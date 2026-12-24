@@ -35,14 +35,13 @@ export function WorkExperience({
 			<h2>Experience</h2>
 
 			<div className="exp-details">
-				<div className="company-role">
-					<h3>{company}</h3>
-					<h3>{positionTitle}</h3>
-				</div>
-
 				<div className="role-duration">
 					<h3>{startDate} - </h3>
 					<h3>{endDate}</h3>
+				</div>
+				<div className="company-role">
+					<h3>{company}</h3>
+					<h3>{positionTitle}</h3>
 				</div>
 			</div>
 			<div className="exp-desc">{description}</div>
