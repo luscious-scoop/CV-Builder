@@ -22,6 +22,12 @@ body {
 	border: 2px solid red;
 }
 
+main {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+
 .form-container .input-container {
 	/* border: 2px solid pink; */
 
@@ -55,6 +61,51 @@ body {
 	display: flex;
 	flex-direction: column;
 	gap: 20px;
+}
+
+.display {
+	border: 2px solid yellow;
+	background-color: white;
+	color: black;
+}
+.display > * {
+	border: 2px solid black;
+	padding: 12px;
+}
+
+.personal-details {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	background-color: royalblue;
+	color: white;
+}
+
+.summary > h2,
+.education > h2,
+.experience > h2 {
+	border-bottom: 2px solid red;
+}
+
+.education > div,
+.exp-details {
+	display: flex;
+	gap: 25px;
+}
+
+.education-duration,
+.school-degree,
+.company-role,
+.role-duration {
+	display: flex;
+	font-size: 1rem;
+	flex-direction: column;
+}
+
+.contact-information {
+	display: flex;
+	gap: 12px;
+	border: 2px solid red;
 }
 
 @media (min-width: 1200px) {
