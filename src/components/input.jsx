@@ -9,6 +9,7 @@ function Input({ title, identifier, type, placeholder, onchange, value }) {
 				onChange={onchange}
 				value={value}
 				name={identifier}
+				required={true}
 			/>
 		</div>
 	);
