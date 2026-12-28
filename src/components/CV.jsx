@@ -1,6 +1,7 @@
 import Form from './Form.jsx';
 // import { useState } from 'react';
 import Input from './input.jsx';
+import AddExperience from './AddExperience.jsx';
 
 function CVEditor(props) {
 	return (
@@ -81,41 +82,16 @@ function CVEditor(props) {
 					value={props.educationEndDate}
 				/>
 			</Form>
-
-			<Form title={'Experience'} saveData={props.saveData}>
-				<Input
-					title={'Company Name'}
-					identifier={'company'}
-					type={'text'}
-					placeholder={'Enter Company Name'}
-					onchange={(e) => props.setCompany(e.target.value)}
-					value={props.company}
-				/>
-				<Input
-					title={'Position Title'}
-					identifier={'positionTitle'}
-					type={'email'}
-					placeholder={'Enter position  title'}
-					onchange={(e) => props.setPositionTitle(e.target.value)}
-					value={props.positionTitle}
-				/>
-				<Input
-					title={' Start Date'}
-					identifier={'jobStartDate'}
-					type={'text'}
-					placeholder={'Enter start date'}
-					onchange={(e) => props.setJobStartDate(e.target.value)}
-					value={props.jobStartDate}
-				/>
-				<Input
-					title={'End Date'}
-					identifier={'jobEndDate'}
-					type={'text'}
-					placeholder={'Enter end date'}
-					onchange={(e) => props.setJobEndDate(e.target.value)}
-					value={props.jobEndDate}
-				/>
-			</Form>
+			<AddExperience
+				setCompany={props.setCompany}
+				company={props.company}
+				setPositionTile={props.setPositionTitle}
+				positionTitle={props.positionTitle}
+				setJobStartDate={props.setJobStartDate}
+				jobStartDate={props.jobStartDate}
+				jobEndDate={props.jobEndDate}
+				setJobEndDate={props.setJobEndDate}
+			/>
 		</div>
 	);
 }
