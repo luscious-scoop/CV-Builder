@@ -83,14 +83,8 @@ function CVEditor(props) {
 				/>
 			</Form>
 			<AddExperience
-				setCompany={props.setCompany}
-				company={props.company}
-				setPositionTile={props.setPositionTitle}
-				positionTitle={props.positionTitle}
-				setJobStartDate={props.setJobStartDate}
-				jobStartDate={props.jobStartDate}
-				jobEndDate={props.jobEndDate}
-				setJobEndDate={props.setJobEndDate}
+				companies={props.companies}
+				setCompanies={props.setCompanies}
 			/>
 		</div>
 	);

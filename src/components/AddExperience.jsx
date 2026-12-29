@@ -1,61 +1,57 @@
 import Form from './Form';
 import Input from './input';
-import { useState } from 'react';
 
 export default function AddExperience(props) {
-	const [forms, setForms] = useState([{ id: crypto.randomUUID() }]);
-
 	return (
 		<div>
-			{forms.map((form) => {
+			{props.companies.map((comp) => {
 				return (
-					<Form title={'Experience'} saveData={props.saveData} key={form.id}>
+					<Form title={'Experience'} saveData={props.saveData} key={comp.id}>
 						<Input
 							title={'Company Name'}
 							identifier={'company'}
 							type={'text'}
 							placeholder={'Enter Company Name'}
-							onchange={(e) => props.setCompany(e.target.value)}
-							value={props.company}
+							onchange={(e) =>
+								props.setCompanies(comp.id, 'companyName', e.target.value)
+							}
+							value={comp.companyName}
 						/>
 						<Input
 							title={'Position Title'}
 							identifier={'positionTitle'}
 							type={'email'}
 							placeholder={'Enter position  title'}
-							onchange={(e) => props.setPositionTitle(e.target.value)}
-							value={props.positionTitle}
+							onchange={(e) =>
+								props.setCompanies(comp.id, 'positionTitle', e.target.value)
+							}
+							value={comp.positionTitle}
 						/>
 						<Input
 							title={' Start Date'}
 							identifier={'jobStartDate'}
 							type={'text'}
 							placeholder={'Enter start date'}
-							onchange={(e) => props.setJobStartDate(e.target.value)}
-							value={props.jobStartDate}
+							onchange={(e) =>
+								props.setCompanies(comp.id, 'jobStartDate', e.target.value)
+							}
+							value={comp.jobStartDate}
 						/>
 						<Input
 							title={'End Date'}
 							identifier={'jobEndDate'}
 							type={'text'}
 							placeholder={'Enter end date'}
-							onchange={(e) => props.setJobEndDate(e.target.value)}
-							value={props.jobEndDate}
+							onchange={(e) =>
+								props.setCompanies(comp.id, 'jobEndDate', e.target.value)
+							}
+							value={comp.jobEndDate}
 						/>
 					</Form>
 				);
 			})}
 
-			<button
-				onClick={() =>
-					setForms([
-						...forms,
-						{
-							id: crypto.randomUUID(),
-						},
-					])
-				}
-			>
+			<button onClick={() => props.setCompanies(null, null, null)}>
 				Add experience
 			</button>
 		</div>

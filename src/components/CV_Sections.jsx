@@ -23,30 +23,28 @@ export function Summary({ summary }) {
 	);
 }
 
-export function WorkExperience({
-	company,
-	positionTitle,
-	startDate,
-	endDate,
-	description,
-}) {
-	return (
-		<section className="experience">
-			<h2>Experience</h2>
+export function WorkExperience(props) {
+	console.log('here is work exp');
+	console.log(props.companies);
+	return props.companies.map((comp) => {
+		return (
+			<section className="experience" key={comp.id}>
+				<h2>Experience</h2>
 
-			<div className="exp-details">
-				<div className="role-duration">
-					<h3>{startDate} - </h3>
-					<h3>{endDate}</h3>
+				<div className="exp-details">
+					<div className="role-duration">
+						<h3>{comp.jobStartDate} - </h3>
+						<h3>{comp.jobEndDate}</h3>
+					</div>
+					<div className="company-role">
+						<h3>{comp.companyName}</h3>
+						<h3>{comp.positionTitle}</h3>
+					</div>
 				</div>
-				<div className="company-role">
-					<h3>{company}</h3>
-					<h3>{positionTitle}</h3>
-				</div>
-			</div>
-			<div className="exp-desc">{description}</div>
-		</section>
-	);
+				{/* <div className="exp-desc">{description}</div> */}
+			</section>
+		);
+	});
 }
 
 export function Education({ school, degree, startDate, endDate }) {

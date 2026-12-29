@@ -10,7 +10,6 @@ export function Display(props) {
 		<div className="display">
 			<PersonalDetails
 				fullName={props.fullName}
-				positionTitle={props.positionTitle}
 				email={props.email}
 				number={props.number}
 				address={props.address}
@@ -25,13 +24,7 @@ export function Display(props) {
 				endDate={props.educationEndDate}
 			/>
 
-			<WorkExperience
-				company={props.company}
-				positionTitle={props.positionTitle}
-				startDate={props.jobStartDate}
-				endDate={props.jobEndDate}
-				description={props.description}
-			/>
+			<WorkExperience companies={props.companies} />
 		</div>
 	);
 }

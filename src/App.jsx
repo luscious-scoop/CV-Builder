@@ -13,12 +13,24 @@ function App() {
 	const [degree, setDegree] = useState('');
 	const [educationStartDate, setEducationStartDate] = useState('');
 	const [educationEndDate, setEducationEndDate] = useState('');
-	const [company, setCompany] = useState('');
-	const [positionTitle, setPositionTitle] = useState('');
-	const [jobStartDate, setJobStartDate] = useState('');
-	const [jobEndDate, setJobEndDate] = useState('');
+	const [companies, setCompanies] = useState([]);
 
-	const [data, setData] = useState({});
+	const [data, setData] = useState({
+		fullName,
+		number,
+		email,
+		address,
+		summary,
+		school,
+		degree,
+		educationStartDate,
+		educationEndDate,
+		companies,
+	});
+
+	function saveCompany(newCompany) {
+		setCompanies([...companies, newCompany]);
+	}
 
 	function SaveData() {
 		setData({
@@ -31,10 +43,7 @@ function App() {
 			degree,
 			educationStartDate,
 			educationEndDate,
-			company,
-			positionTitle,
-			jobStartDate,
-			jobEndDate,
+			companies,
 		});
 	}
 
@@ -59,14 +68,8 @@ function App() {
 				setEducationStartDate={setEducationStartDate}
 				educationEndDate={educationEndDate}
 				setEducationEndDate={setEducationEndDate}
-				company={company}
-				setCompany={setCompany}
-				positionTitle={positionTitle}
-				setPositionTitle={setPositionTitle}
-				jobStartDate={jobStartDate}
-				setJobStartDate={setJobStartDate}
-				jobEndDate={jobEndDate}
-				setJobEndDate={setJobEndDate}
+				companies={companies}
+				setCompanies={saveCompany}
 				saveData={SaveData}
 			/>
 
@@ -81,9 +84,7 @@ function App() {
 				degree={data.degree}
 				educationStartDate={data.educationStartDate}
 				educationEndDate={data.educationEndDate}
-				company={data.company}
-				jobStartDate={data.jobStartDate}
-				jobEndDate={data.jobEndDate}
+				companies={data.companies}
 			/>
 		</main>
 	);
