@@ -8,23 +8,13 @@ import {
 export function Display(props) {
 	return (
 		<div className="display">
-			<PersonalDetails
-				fullName={props.fullName}
-				email={props.email}
-				number={props.number}
-				address={props.address}
-			/>
+			<PersonalDetails personalDetails={props.displayData.personalDetails} />
 
-			<Summary summary={props.summary} />
+			<Summary summary={props.displayData.personalDetails.summary} />
 
-			<Education
-				school={props.school}
-				degree={props.degree}
-				startDate={props.educationStartDate}
-				endDate={props.educationEndDate}
-			/>
+			<Education education={props.displayData.education} />
 
-			<WorkExperience companies={props.companies} />
+			<WorkExperience companies={props.displayData.companies} />
 		</div>
 	);
 }

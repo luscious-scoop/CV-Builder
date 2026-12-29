@@ -21,6 +21,12 @@ function App() {
 
 	const [companies, setCompanies] = useState([]);
 
+	const [displayData, setDisplayData] = useState({
+		personalDetails,
+		education,
+		companies,
+	});
+
 	return (
 		<main>
 			<CVEditor
@@ -30,13 +36,11 @@ function App() {
 				setEducation={setEducation}
 				companies={companies}
 				setCompanies={setCompanies}
+				setDisplayData={setDisplayData}
+				displayData={displayData}
 			/>
 
-			<Display
-				personalDetails={personalDetails}
-				education={education}
-				companies={companies}
-			/>
+			<Display displayData={displayData} />
 		</main>
 	);
 }

@@ -1,14 +1,14 @@
-export function PersonalDetails(props) {
+export function PersonalDetails({ personalDetails }) {
 	return (
 		<div className="personal-details">
 			<section className="name-role-information">
-				<h1>{props.fullName}</h1>
+				<h1>{personalDetails.fullName}</h1>
 			</section>
 
 			<section className="contact-information">
-				<p>{props.email}</p>
-				<p>{props.number}</p>
-				<p>{props.address}</p>
+				<p>{personalDetails.email}</p>
+				<p>{personalDetails.phoneNumber}</p>
+				<p>{personalDetails.address}</p>
 			</section>
 		</div>
 	);
@@ -47,18 +47,18 @@ export function WorkExperience(props) {
 	});
 }
 
-export function Education({ school, degree, startDate, endDate }) {
+export function Education({ education }) {
 	return (
 		<section className="education">
 			<h2>Education</h2>
 			<div>
 				<div className="education-duration">
-					<h3>{startDate} - </h3>
-					<h3>{endDate}</h3>
+					<h3>{education.educationStartDate} - </h3>
+					<h3>{education.educationEndDate}</h3>
 				</div>
 				<div className="school-degree">
-					<h3>{school}</h3>
-					<h3>{degree}</h3>
+					<h3>{education.school}</h3>
+					<h3>{education.degree}</h3>
 				</div>
 			</div>
 		</section>
