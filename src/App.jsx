@@ -19,7 +19,15 @@ function App() {
 		educationEndDate: '',
 	});
 
-	const [companies, setCompanies] = useState([]);
+	const [companies, setCompanies] = useState([
+		{
+			id: crypto.randomUUID(),
+			companyName: '',
+			positionTitle: '',
+			jobStartDate: '',
+			jobEndDate: '',
+		},
+	]);
 
 	const [displayData, setDisplayData] = useState({
 		personalDetails,
