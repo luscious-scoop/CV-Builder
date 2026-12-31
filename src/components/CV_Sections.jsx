@@ -23,10 +23,10 @@ export function Summary({ summary }) {
 	);
 }
 
-export function WorkExperience(props) {
+export function WorkExperience({ companies }) {
 	console.log('here is work exp');
-	console.log(props.companies);
-	return props.companies.map((comp) => {
+	console.log(companies);
+	return companies.map((comp) => {
 		return (
 			<section className="experience" key={comp.id}>
 				<h2>Experience</h2>
