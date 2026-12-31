@@ -2,18 +2,55 @@ import Form from './Form';
 import Input from './input';
 
 export default function AddExperience(props) {
+	function saveCompanies(id, key, value) {
+		if (!id) {
+			console.log('here in condition');
+			props.setCompanies([
+				...props.companies,
+				{
+					id: crypto.randomUUID(),
+					positionTitle: '',
+					jobStartDate: '',
+					jobEndDate: '',
+				},
+			]);
+
+			return;
+		}
+		let newCompanies = props.companies.map((comp) => {
+			if (comp.id === id) {
+				return {
+					...comp,
+					[key]: value,
+				};
+			} else {
+				return comp;
+			}
+		});
+
+		props.setCompanies(newCompanies);
+	}
 	return (
 		<div>
 			{props.companies.map((comp) => {
 				return (
-					<Form title={'Experience'} saveData={props.saveData} key={comp.id}>
+					<Form
+						title={'Experience'}
+						saveDisplayData={() =>
+							props.setDisplayData({
+								...props.displayData,
+								companies: [...props.companies],
+							})
+						}
+						key={comp.id}
+					>
 						<Input
 							title={'Company Name'}
 							identifier={'company'}
 							type={'text'}
 							placeholder={'Enter Company Name'}
 							onchange={(e) =>
-								props.setCompanies(comp.id, 'companyName', e.target.value)
+								saveCompanies(comp.id, 'companyName', e.target.value)
 							}
 							value={comp.companyName}
 						/>
@@ -23,7 +60,7 @@ export default function AddExperience(props) {
 							type={'email'}
 							placeholder={'Enter position  title'}
 							onchange={(e) =>
-								props.setCompanies(comp.id, 'positionTitle', e.target.value)
+								saveCompanies(comp.id, 'positionTitle', e.target.value)
 							}
 							value={comp.positionTitle}
 						/>
@@ -33,7 +70,7 @@ export default function AddExperience(props) {
 							type={'text'}
 							placeholder={'Enter start date'}
 							onchange={(e) =>
-								props.setCompanies(comp.id, 'jobStartDate', e.target.value)
+								saveCompanies(comp.id, 'jobStartDate', e.target.value)
 							}
 							value={comp.jobStartDate}
 						/>
@@ -43,7 +80,7 @@ export default function AddExperience(props) {
 							type={'text'}
 							placeholder={'Enter end date'}
 							onchange={(e) =>
-								props.setCompanies(comp.id, 'jobEndDate', e.target.value)
+								saveCompanies(comp.id, 'jobEndDate', e.target.value)
 							}
 							value={comp.jobEndDate}
 						/>
@@ -51,7 +88,7 @@ export default function AddExperience(props) {
 				);
 			})}
 
-			<button onClick={() => props.setCompanies(null, null, null)}>
+			<button onClick={() => saveCompanies(null, null, null)}>
 				Add experience
 			</button>
 		</div>
